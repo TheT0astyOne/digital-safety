@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4 text-gray-800">Safety & Wellbeing Guidelines</h2>
+<div class="space-y-3">
+    {% for tip in tips %}
+    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 shadow-sm">
+        <span class="text-xs uppercase tracking-wider font-bold text-blue-600 block mb-1">{{ tip.category }}</span>
+        <p class="text-gray-700 text-sm">{{ tip.tip }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

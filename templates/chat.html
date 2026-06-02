@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-xl font-bold mb-2 text-gray-800">Cyber Safety Assistant</h2>
+<p class="text-xs text-gray-500 mb-4">Ask me how to identify scams or report digital crimes safely.</p>
+
+<div class="flex flex-col h-[450px]">
+    <div id="chat-box" class="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-3 overflow-y-auto space-y-2 mb-3 text-sm">
+        <div class="bg-blue-100 text-blue-900 p-2 rounded-lg max-w-[85%]">
+            Hello! I am your digital safety coach. How can I help you protect yourself today?
+        </div>
+    </div>
+
+    <div class="flex gap-2">
+        <input type="text" id="user-input" placeholder="Type your query here..." class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500">
+        <button onclick="sendMessage()" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700">Send</button>
+    </div>
+</div>
+
+<script>
+async function sendMessage() {
+    const inputEl = document.getElementById('user-input');
+    const chatBox = document.getElementById('chat-box');
+    const msg = inputEl.value.trim();
+    if (!msg) return;
+
+    // Append user message
+    chatBox.innerHTML += `<div class="bg-gray-200 text-gray-800 p-2 rounded-lg max-w-[85%] self-end ml-auto text-right">${msg}</div>`;
+    inputEl.value = '';
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // Fetch bot reply
+    try {
+        const response = await fetch('/api/chat', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ message: msg })
+        });
+        const data = await response.json();
+        chatBox.innerHTML += `<div class="bg-blue-100 text-blue-900 p-2 rounded-lg max-w-[85%]">${data.reply}</div>`;
+    } catch {
+        chatBox.innerHTML += `<div class="bg-red-100 text-red-900 p-2 rounded-lg max-w-[85%]">Error connecting to server.</div>`;
+    }
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+{% endblock %}
